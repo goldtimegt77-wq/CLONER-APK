@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.edit
 import androidx.viewpager2.widget.ViewPager2
 import com.afollestad.materialdialogs.MaterialDialog
+import com.afollestad.materialdialogs.callbacks.onDismiss
 import com.afollestad.materialdialogs.input.input
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackboxa.R
@@ -446,7 +447,7 @@ class MainActivity : LoadingActivity() {
             if (fragmentList.size == userList.size) {
                 fragmentList.add(AppsFragment.newInstance(fragmentList.size))
             } else if (fragmentList.size > userList.size + 1) {
-                fragmentList.removeLast()
+                fragmentList.removeAt(fragmentList.lastIndex)
             }
 
             mViewPagerAdapter.notifyDataSetChanged()
